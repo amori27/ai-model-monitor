@@ -1,7 +1,5 @@
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import datetime
-from typing import Optional
-import json
 
 
 @dataclass
@@ -27,7 +25,7 @@ class PerformanceTracker:
         return entry
 
     def get_history(
-        self, model_name: str, metric: Optional[str] = None
+        self, model_name: str, metric: str | None = None
     ) -> list[dict]:
         results = []
         for r in self.records:
@@ -50,7 +48,7 @@ class PerformanceTracker:
                     )
         return results
 
-    def get_latest(self, model_name: str) -> Optional[MetricsRecord]:
+    def get_latest(self, model_name: str) -> MetricsRecord | None:
         for r in reversed(self.records):
             if r.model_name == model_name:
                 return r

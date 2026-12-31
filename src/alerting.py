@@ -1,13 +1,13 @@
-from dataclasses import dataclass, field
-from typing import Callable, Optional
+from collections.abc import Callable
+from dataclasses import dataclass
 from datetime import datetime
 
 
 @dataclass
 class ThresholdRule:
     metric: str
-    min_value: Optional[float] = None
-    max_value: Optional[float] = None
+    min_value: float | None = None
+    max_value: float | None = None
 
 
 @dataclass
@@ -29,8 +29,8 @@ class AlertManager:
     def add_threshold_rule(
         self,
         metric: str,
-        min_value: Optional[float] = None,
-        max_value: Optional[float] = None,
+        min_value: float | None = None,
+        max_value: float | None = None,
     ) -> ThresholdRule:
         rule = ThresholdRule(metric=metric, min_value=min_value, max_value=max_value)
         self.rules.append(rule)

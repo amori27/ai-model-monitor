@@ -1,5 +1,5 @@
+
 import numpy as np
-from typing import Optional
 
 try:
     import matplotlib
@@ -17,7 +17,7 @@ class Visualizer:
         reference: np.ndarray,
         production: np.ndarray,
         title: str = "Data Drift",
-        save_path: Optional[str] = None,
+        save_path: str | None = None,
     ) -> None:
         if plt is None:
             raise ImportError("matplotlib is required for visualization")
@@ -47,7 +47,7 @@ class Visualizer:
         timestamps: list[str],
         values: dict[str, list[float]],
         title: str = "Model Performance",
-        save_path: Optional[str] = None,
+        save_path: str | None = None,
     ) -> None:
         if plt is None:
             raise ImportError("matplotlib is required for visualization")
@@ -68,7 +68,7 @@ class Visualizer:
     def plot_alerts(
         alert_counts: dict[str, int],
         title: str = "Alerts by Metric",
-        save_path: Optional[str] = None,
+        save_path: str | None = None,
     ) -> None:
         if plt is None:
             raise ImportError("matplotlib is required for visualization")

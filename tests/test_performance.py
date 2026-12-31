@@ -1,12 +1,12 @@
-import sys
 import os
+import sys
+
 import pytest
-from datetime import datetime
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
+from src.alerting import AlertManager
 from src.performance_tracker import PerformanceTracker
-from src.alerting import AlertManager, Alert
 
 
 @pytest.fixture
